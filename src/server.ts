@@ -32,7 +32,6 @@ export async function startServer(): Promise<void> {
         },
         {
             capabilities: {
-                resources: {},
                 tools: {},
                 logging: {},
             },
