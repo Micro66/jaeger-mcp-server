@@ -54,19 +54,19 @@ export class FindTraces implements Tool {
                 .optional(),
             startTimeMin: z
                 .string()
-                .datetime()
+                .datetime({ offset: true, local: true })
                 .describe(
                     'Start of the time interval (inclusive) for the query. ' +
                         'Only traces with spans that started on or after this time will be returned. ' +
-                        'The HTTP API uses RFC 3339, section 5.6 format (e.g., "2017-07-21T17:32:28Z").'
+                        'Supports ISO 8601 datetime formats (e.g., "2017-07-21T17:32:28Z", "2017-07-21T17:32:28+08:00", "2017-07-21T17:32:28").'
                 ),
             startTimeMax: z
                 .string()
-                .datetime()
+                .datetime({ offset: true, local: true })
                 .describe(
                     'End of the time interval (exclusive) for the query. ' +
                         'Only traces with spans that started before this time will be returned. ' +
-                        'The HTTP API uses RFC 3339, section 5.6 format (e.g., "2017-07-21T17:32:28Z").'
+                        'Supports ISO 8601 datetime formats (e.g., "2017-07-21T17:32:28Z", "2017-07-21T17:32:28+08:00", "2017-07-21T17:32:28").'
                 ),
             durationMin: z
                 .number()
